@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Turkey Tour – Kız Kalesi & Pamukkale</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      overflow: hidden;
+      background: #000;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      color: white;
+    }
+
+    /* Neon Arkaplan */
+    #neon-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .neon-light {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      box-shadow: 0 0 20px #0ff, 0 0 40px #0ff;
+      animation: float 15s infinite ease-in-out;
+    }
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(100px, -50px); }
+      50% { transform: translate(-80px, 100px); }
+      75% { transform: translate(60px, 50px); }
+    }
+
+    /* Sahne */
+    #scene {
+      width: 100%;
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+      z-index: 10;
+    }
+    #background {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      transition: opacity 1s;
+    }
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .character-container {
+      position: absolute;
+      bottom: 20px;
+      width: 160px;
+      height: 220px;
+      z-index: 30;
+      opacity: 0;
+      transition: opacity 0.8s;
+    }
+    #emre-container { left: 20%; }
+    #aylin-container { right: 20%; }
+
+    /* Animasyonlar */
+    .eye { animation: blink 6s infinite; }
+    @keyframes blink {
+      0%, 48%, 52%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(0.1); }
+    }
+    .character-body { animation: idleSway 8s infinite ease-in-out; transform-origin: bottom center; }
+    @keyframes idleSway {
+      0%, 100% { transform: translateY(0) rotate(0); }
+      50% { transform: translateY(-4px) rotate(-1deg); }
+    }
+    .wave-hand {
+      animation: waveHand 1.4s ease-in-out;
+      transform-origin: 20px 8px;
+    }
+    @keyframes waveHand {
+      0%, 100% { transform: rotate(0); }
+      20% { transform: rotate(20deg); }
+      40% { transform: rotate(-15deg); }
+      60% { transform: rotate(15deg); }
+      80% { transform: rotate(-8deg); }
+    }
+
+    .speech-bubble {
+      position: absolute;
+      max-width: 240px;
+      padding: 14px;
+      background: white;
+      border: 3px solid #333;
+      border-radius: 20px;
+      font-size: 17px;
+      text-align: center;
+      box-shadow: 3px 3px 8px rgba(0,0,0,0.3);
+      opacity: 0;
+      color: black;
+      z-index: 20;
+    }
+    #bubble-emre { bottom: 180px; left: 20%; }
+    #bubble-aylin { bottom: 180px; right: 20%; }
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -18px;
+      width: 20px;
+      height: 20px;
+      background: white;
+      border: 3px solid #333;
+      transform: rotate(45deg);
+    }
+    #bubble-emre::after { left: 30px; }
+    #bubble-aylin::after { right: 30px; }
+
+    #start-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 15px 30px;
+      font-size: 24px;
+      background: transparent;
+      color: #0ff;
+      border: 2px solid #0ff;
+      border-radius: 50px;
+      cursor: pointer;
+      z-index: 100;
+      text-shadow: 0 0 10px #0ff;
+      box-shadow: 0 0 20px rgba(0,255,255,0.7);
+    }
+    #start-btn:hover {
+      background: rgba(0,255,255,0.1);
+      box-shadow: 0 0 30px rgba(0,255,255,0.9);
+    }
+  </style>
+</head>
+<body>
+  <div id="neon-bg"></div>
+
+  <div id="scene">
+    <div id="background"></div>
+    <div class="overlay"></div>
+
+    <!-- Emre – Yerel Rehber -->
+    <div id="emre-container" class="character-container">
+      <svg viewBox="0 0 160 220" class="character-body">
+        <!-- Saç -->
+        <path d="M40,50 Q80,20 120,50 L110,70 Q80,60 50,70 Z" fill="#5D4037"/>
+        <!-- Yüz -->
+        <circle cx="80" cy="80" r="35" fill="#FFDBAC"/>
+        <!-- Gözler: beyaz + kahverengi iris -->
+        <circle cx="65" cy="75" r="6" fill="#FFFFFF"/>
+        <circle cx="65" cy="75" r="3" fill="#5D4037"/>
+        <circle cx="95" cy="75" r="6" fill="#FFFFFF"/>
+        <circle cx="95" cy="75" r="3" fill="#5D4037"/>
+        <!-- Ağız -->
+        <path d="M70,100 Q80,110 90,100" stroke="#333" stroke-width="2" fill="none"/>
+        <!-- Gövde -->
+        <rect x="60" y="120" width="40" height="60" rx="10" fill="#2E7D32"/>
+        <!-- Kol -->
+        <g id="emre-arm">
+          <rect x="100" y="125" width="10" height="40" rx="5" fill="#FFDBAC"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Aylin – Yabancı Turist -->
+    <div id="aylin-container" class="character-container">
+      <svg viewBox="0 0 160 220" class="character-body">
+        <!-- Saç -->
+        <path d="M30,40 Q80,10 130,40 L120,70 Q80,65 40,70 Z" fill="#F1C27D"/>
+        <!-- Yüz -->
+        <circle cx="80" cy="80" r="35" fill="#FFDBAC"/>
+        <!-- Gözler: beyaz + mavi iris -->
+        <circle cx="65" cy="75" r="6" fill="#FFFFFF"/>
+        <circle cx="65" cy="75" r="3" fill="#4A90E2"/>
+        <circle cx="95" cy="75" r="6" fill="#FFFFFF"/>
+        <circle cx="95" cy="75" r="3" fill="#4A90E2"/>
+        <!-- Ağız -->
+        <path d="M70,100 Q80,105 90,100" stroke="#333" stroke-width="2" fill="none"/>
+        <!-- Gövde -->
+        <rect x="60" y="120" width="40" height="60" rx="10" fill="#FB8C00"/>
+        <!-- Kol -->
+        <g id="aylin-arm">
+          <rect x="50" y="125" width="10" height="40" rx="5" fill="#FFDBAC"/>
+        </g>
+      </svg>
+    </div>
+
+    <div id="bubble-emre" class="speech-bubble"></div>
+    <div id="bubble-aylin" class="speech-bubble"></div>
+
+    <button id="start-btn">Start Turkey Tour!</button>
+  </div>
+
+  <script>
+    // Neon ışıklar
+    const neonBg = document.getElementById('neon-bg');
+    for (let i = 0; i < 15; i++) {
+      const light = document.createElement('div');
+      light.className = 'neon-light';
+      light.style.top = Math.random() * 100 + '%';
+      light.style.left = Math.random() * 100 + '%';
+      light.style.animationDelay = (Math.random() * 15) + 's';
+      neonBg.appendChild(light);
+    }
+
+    // Sahne verisi
+    const scenes = [
+      {
+        bg: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/17/77/64/05/kizkalesi.jpg?w=900&h=500&s=1",
+        lines: [
+          { char: "aylin", text: "Emre, I’ve heard a legend about this tower. Is it true a princess died here?", isMale: false },
+          { char: "emre", text: "Yes! A fortune-teller said she’d die from a snake bite on her 18th birthday. So her father built this tower in the sea to protect her.", isMale: true },
+          { char: "aylin", text: "But... she still died?", isMale: false },
+          { char: "emre", text: "Unfortunately, yes. A basket of grapes arrived as a gift. Hidden inside was a snake—and the prophecy came true.", isMale: true },
+          { char: "aylin", text: "That’s heartbreaking... But the tower is beautiful! What do people do here now?", isMale: false },
+          { char: "emre", text: "Today it’s a café and museum. Tourists come by boat to drink Turkish tea and enjoy this magical view of the Bosphorus!", isMale: true }
+        ]
+      },
+      {
+        bg: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Pamukkale_30.jpg/1200px-Pamukkale_30.jpg",
+        lines: [
+          { char: "aylin", text: "Wow! What is this white place? It looks like snow or cotton!", isMale: false },
+          { char: "emre", text: "This is Pamukkale! It means 'Cotton Castle'. The white terraces are made by hot spring water full of calcium carbonate.", isMale: true },
+          { char: "aylin", text: "Is it real? It looks like a dream!", isMale: false },
+          { char: "emre", text: "It’s real! People have bathed here since Roman times. There’s even an ancient city called Hierapolis on top!", isMale: true },
+          { char: "aylin", text: "Can we swim in those pools?", isMale: false },
+          { char: "emre", text: "Some pools are open to visitors! But we must protect this natural wonder—it’s a UNESCO World Heritage Site.", isMale: true }
+        ]
+      }
+    ];
+
+    const bg = document.getElementById("background");
+    const emreC = document.getElementById("emre-container");
+    const aylinC = document.getElementById("aylin-container");
+    const bubbleE = document.getElementById("bubble-emre");
+    const bubbleA = document.getElementById("bubble-aylin");
+    const startBtn = document.getElementById("start-btn");
+    const emreArm = document.querySelector("#emre-arm");
+    const aylinArm = document.querySelector("#aylin-arm");
+
+    function hideBubbles() {
+      bubbleE.style.opacity = "0";
+      bubbleA.style.opacity = "0";
+    }
+
+    function showBubble(char, text) {
+      hideBubbles();
+      if (char === "emre") {
+        bubbleE.textContent = text;
+        bubbleE.style.opacity = "1";
+      } else {
+        bubbleA.textContent = text;
+        bubbleA.style.opacity = "1";
+      }
+    }
+
+    async function speak(text, isMale) {
+      if (!('speechSynthesis' in window)) return Promise.resolve();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-GB';
+      const voices = speechSynthesis.getVoices();
+      let voice = null;
+      if (isMale) {
+        voice = voices.find(v => v.lang === 'en-GB' && !v.name.toLowerCase().includes('female')) || null;
+      } else {
+        voice = voices.find(v => v.lang === 'en-GB' && v.name.toLowerCase().includes('female')) || null;
+      }
+      utterance.voice = voice || voices.find(v => v.lang === 'en-GB') || null;
+      utterance.rate = 0.93;
+      utterance.pitch = isMale ? 0.85 : 1.15;
+      speechSynthesis.speak(utterance);
+      return new Promise(resolve => {
+        utterance.onend = () => setTimeout(resolve, 700);
+      });
+    }
+
+    async function playScene(sceneIndex, lineIndex = 0) {
+      if (sceneIndex >= scenes.length) return;
+      const scene = scenes[sceneIndex];
+      if (lineIndex === 0) {
+        bg.style.backgroundImage = `url(${scene.bg})`;
+        emreC.style.opacity = "1";
+        aylinC.style.opacity = "1";
+      }
+      if (lineIndex >= scene.lines.length) {
+        return playScene(sceneIndex + 1, 0);
+      }
+      const line = scene.lines[lineIndex];
+      showBubble(line.char, line.text);
+      await speak(line.text, line.isMale);
+      await playScene(sceneIndex, lineIndex + 1);
+    }
+
+    startBtn.addEventListener("click", () => {
+      startBtn.style.display = "none";
+      playScene(0);
+    });
+
+    window.speechSynthesis.onvoiceschanged = () => {};
+  </script>
+</body>
+</html>
